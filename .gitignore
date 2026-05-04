@@ -1,0 +1,14 @@
+# Environments
+.env
+venv/
+env/
+
+# Python caching
+__pycache__/
+*.pyc
+
+# Database
+db.sqlite3
+
+# User-uploaded media
+media/de

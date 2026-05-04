@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Dashboard – visiongpt{% endblock %}
+
+{% block content %}
+<section class="dashboard-section">
+  <div class="container">
+    <div class="dashboard-header">
+      <div>
+        <h1>Welcome back, <span class="highlight">{{ user.username }}</span></h1>
+        <p>{{ user.profile.credits }} credits remaining · {{ user.profile.plan|capfirst }} Plan</p>
+      </div>
+      <a href="/#generator" class="btn btn-primary">✦ Generate Image</a>
+    </div>
+
+    <div class="dashboard-stats">
+      <div class="stat-card">
+        <div class="stat-num">{{ user.profile.credits }}</div>
+        <div class="stat-label">Credits Left</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">{{ images|length }}</div>
+        <div class="stat-label">Images Created</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">{{ user.profile.plan|capfirst }}</div>
+        <div class="stat-label">Current Plan</div>
+      </div>
+    </div>
+
+    {% if user.profile.credits < 10 %}
+    <div class="low-credits-banner">
+      ⚠️ You're running low on credits. <a href="/pricing/">Upgrade your plan →</a>
+    </div>
+    {% endif %}
+
+    <div class="gallery-header">
+      <h2>Your Generated Images</h2>
+      {% if not images %}
+      <p class="empty-state">You haven't generated any images yet. <a href="/#generator">Create your first one →</a></p>
+      {% endif %}
+    </div>
+
+    {% if images %}
+    <div class="gallery-grid">
+      {% for img in images %}
+      <div class="gallery-card">
+        {% if img.image %}
+        <img src="{{ img.image.url }}" alt="{{ img.prompt }}" />
+        <div style="padding: 0 12px 12px 12px;">
+           <button class="btn btn-ghost btn-sm btn-full" onclick="downloadImageFromUrl('{{ img.image.url }}', '{{ img.prompt|escapejs }}')">↓ Download</button>
+        </div>
+        {% else %}
+        <div class="gallery-placeholder">
+          <span>✦</span>
+        </div>
+        {% endif %}
+        <div class="gallery-info">
+          <p class="gallery-prompt">{{ img.prompt|truncatechars:80 }}</p>
+          <p class="gallery-date">{{ img.created_at|date:"M d, Y" }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

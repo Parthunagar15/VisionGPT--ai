@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Login with OTP{% endblock %}
+{% block content %}
+<section class="auth-section">
+  <div class="auth-card">
+    <h2>Login with OTP</h2>
+    <p>Enter your registered email to get a one-time password.</p>
+    {% if messages %}{% for msg in messages %}<div class="form-error">{{ msg }}</div>{% endfor %}{% endif %}
+    
+    <form method="POST" class="auth-form mt-4">
+      {% csrf_token %}
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" name="email" required placeholder="you@example.com" />
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">Send OTP</button>
+    </form>
+    <p class="auth-switch mt-3"><a href="/login/">Back to normal login</a></p>
+  </div>
+</section>
+{% endblock %}
