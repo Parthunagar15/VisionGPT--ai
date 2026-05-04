@@ -54,11 +54,11 @@ WSGI_APPLICATION = 'visiongpt_project.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'visiongpt_db',      
-        'USER': 'root',              #  MySQL username if it's not 'root'
-        'PASSWORD': '', # MySQL Workbench password
-        'HOST': 'localhost',         
-        'PORT': '3306',              
+        'NAME': config('DB_NAME', default='visiongpt_db'),
+        'USER': config('DB_USER', default='root'),
+        'PASSWORD': config('DB_PASSWORD', default=''),
+        'HOST': config('DB_HOST', default='localhost'),
+        'PORT': config('DB_PORT', default='3306'),
         'OPTIONS': {
             'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
         }
